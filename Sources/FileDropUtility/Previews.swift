@@ -466,7 +466,20 @@ import SwiftUI
 
 /// A deliberately busy, bright backdrop for checking glass legibility.
 struct SnapshotBackdrop: View {
+  /// `SNAPSHOT_BACKDROP=plain` swaps the busy legibility backdrop for a calm gradient (README shots).
+  private var plain: Bool { ProcessInfo.processInfo.environment["SNAPSHOT_BACKDROP"] == "plain" }
+
   var body: some View {
+    if plain {
+      LinearGradient(
+        colors: [Color(red: 0.36, green: 0.42, blue: 0.62), Color(red: 0.62, green: 0.48, blue: 0.70)],
+        startPoint: .topLeading, endPoint: .bottomTrailing)
+    } else {
+      busy
+    }
+  }
+
+  private var busy: some View {
     ZStack {
       LinearGradient(
         colors: [.yellow, .orange, .pink, .cyan, .white], startPoint: .topLeading, endPoint: .bottomTrailing)
