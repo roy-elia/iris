@@ -41,6 +41,7 @@ Requires macOS 26 (`Package.swift`). The package keeps the older name `FileDropU
 
 ## Permissions and network
 - Global mouse monitoring for the drag trigger, optional login item, speech recognition. The build is ad-hoc signed.
+- Automation (AppleEvents): some exports run `osascript` to drive Pages, Numbers, Keynote or PowerPoint, so macOS asks for permission to control those apps.
 - Network use: speech model download, and an update check that is off by default and needs an HTTPS feed set at build time.
 
 ## Invariants
