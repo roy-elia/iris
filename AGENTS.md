@@ -19,6 +19,7 @@ Iris is a macOS menu-bar utility for files: drop files on its panel, or hold a m
 | Need | File | Read when |
 |---|---|---|
 | Where files go, sources of truth | `docs/INDEX.md` | Placing or finding any file |
+| Architecture | `docs/architecture.md` | Changing structure or tracing how parts connect |
 | Build, install, develop | `README.md` | Building or running |
 | Package layout | `Package.swift` | Adding a target or dependency |
 | Formatting rules | `.swift-format` | Writing Swift (lint with `scripts/lint.sh`) |
