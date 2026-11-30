@@ -1,7 +1,7 @@
 ---
 owner: roy-elia
 status: active
-last_updated: 2026-11-24
+last_updated: 2026-11-29
 source_of_truth: local
 tags: [index]
 ---
@@ -11,7 +11,10 @@ Purpose: shared, durable context for iris. Read this before placing or finding a
 
 | File | Summary (one line) | Read when | Owner |
 |---|---|---|---|
-| `README.md` (repo root) | Download, build from source, develop commands, licence | Building or releasing | roy-elia |
+| `README.md` (repo root) | Features, formats, architecture, download, build, develop, licence | Building or releasing | roy-elia |
+| `NOTICE.md` (repo root) | Licence note for the bundled command-line helpers | Releasing or checking licences | roy-elia |
+| `LICENSE` (repo root) | MIT licence text | Checking terms | roy-elia |
+| `docs/screenshots/` | PNGs rendered by `--snapshot` (wheel, panel, editor) for the README | Updating the README | roy-elia |
 
 No other docs exist yet.
 

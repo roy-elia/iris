@@ -1,11 +1,79 @@
 # Iris
 
-A macOS menu-bar utility for files. Drop files on its panel, or hold a modifier key while
-dragging, and a wheel of actions opens under the pointer: convert images, video, audio and
-documents, compress, resize, strip or edit metadata, build and organize PDFs, trim and redact
-video, bleep audio, and share the results.
+A macOS menu-bar utility that converts, compresses, edits and shares files from a radial
+wheel. Drop files on its panel, or hold a modifier key while dragging, and the wheel opens
+under the pointer.
 
-Requirements: a Mac with Apple silicon running macOS 26 or later.
+<p>
+  <img src="docs/screenshots/wheel.png" alt="The Convert wheel" width="240">
+  <img src="docs/screenshots/panel.png" alt="The files panel" width="240">
+</p>
+<img src="docs/screenshots/editor.png" alt="The image editor with the Annotate tool open" width="520">
+
+These screenshots come from the app's own `--snapshot` mode (see Develop).
+
+## Features
+
+- **Wheels:** Shift opens Convert, Command opens Tools, Control opens Actions. Pressing a
+  wheel's key again flips to its next page; saved recipes get their own wheel.
+- **Images:** convert, compress (including to a target file size), resize, grayscale,
+  replace the background, add a frame, build a collage, make a QR code; an editor with
+  adjust, crop, annotate and redact.
+- **Video and audio:** convert, compress, split, join, trim, take frame snapshots, extract
+  subtitles, redact video regions, bleep audio, edit channels, render an audio visualizer.
+- **Documents and data:** convert documents, spreadsheets, subtitles and data files; paste
+  text as Markdown.
+- **PDF:** merge, split, organize pages, images to PDF, export to TIFF or CBZ.
+- **Metadata:** read, edit, copy and strip it.
+- **On-device AI:** speech transcription, summaries, alt text and suggested file names
+  using Apple's Speech and FoundationModels frameworks (nothing leaves the Mac).
+- **Automation:** recipes (saved chains of steps) and watch folders that run a recipe on
+  new files.
+
+### Supported formats
+
+The enums in `Sources/DropCore` define these. Some outputs need the bundled helpers.
+
+| Kind | Formats |
+|---|---|
+| Image | PNG, JPEG, HEIC, AVIF, TIFF, BMP, WebP, GIF, SVG, ICO, ICNS, JPEG 2000, TGA, EXR, RAW, PSD, Netpbm, HDR |
+| Video | MP4, MOV, M4V, WebM, MKV, AVI, WMV, FLV, MPEG, TS, M2TS, OGV, VOB, 3GP |
+| Audio | MP3, WAV, M4A, AAC, FLAC, AIFF, OGG, Opus, WMA, CAF, AMR, APE, AC3 |
+| Document | DOCX, DOC, ODT, RTF, RTFD, TXT, Markdown, HTML, EPUB, Pages, text clippings, web links |
+| Office | Keynote, PPT(X), Numbers, XLS(X), ODS, CSV, TSV |
+| Data | JSON, CSV, XML, Plist, vCard |
+| Subtitles | SRT, VTT, ASS, SSA, SMI, LRC |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI["FileDropUtility<br/>(AppKit + SwiftUI)"] --> Trigger["DragTrigger<br/>WheelHitTest"]
+  UI --> Engine["JobEngine"]
+  Engine --> Ops["*Ops.swift<br/>(per area)"]
+  Ops --> Tools["ToolRunner<br/>ffmpeg, cwebp, ExifTool"]
+  Ops --> System["System frameworks<br/>ImageIO, PDFKit, AVFoundation"]
+```
+
+- **`DropCore`** (`Sources/DropCore`) is the testable core with no UI: one `*Ops.swift`
+  per area (image, video, audio, PDF, metadata, and so on), models, stores and recipes.
+- **`FileDropUtility`** (`Sources/FileDropUtility`) is the UI target: the wheel, panel,
+  editors, windows and design tokens. The package, library and executable keep the target
+  name `FileDropUtility`; the product is called Iris.
+- **`JobEngine`** runs `Job`s with progress, cancellation and a smaller concurrency limit
+  for heavy media jobs.
+- **Wheel hit testing:** `WheelHitTest.segment` maps a pointer offset to a wheel segment
+  (clockwise from the top, with a centre hole and a little slack past the rim).
+  `DragTrigger` decides when the wheel opens, switches and closes from sampled mouse,
+  modifier and drag-pasteboard state. Both are pure, so they are unit tested.
+- **Bundled tools:** `scripts/fetch-tools.sh` downloads ffmpeg (built LGPL-only), LAME,
+  libvpx, the AMR codecs, cwebp, ExifTool and Monkey's Audio, checks each against a
+  pinned SHA-256 and builds them. `ToolRunner` runs them as child processes.
+
+## Requirements
+
+A Mac with Apple silicon running macOS 26 or later. Building needs Swift 6.2
+(Command Line Tools are enough; Xcode is optional).
 
 ## Download
 
@@ -18,22 +86,15 @@ Requirements: a Mac with Apple silicon running macOS 26 or later.
 
 ## Build from source
 
-You need Apple's Command Line Tools (`xcode-select --install`); Xcode is optional.
-
 ```bash
 git clone https://github.com/roy-elia/iris.git
 cd iris
 scripts/install.sh --install
 ```
 
-`scripts/install.sh` checks your Mac, then:
-
-1. runs `scripts/fetch-tools.sh`, which downloads ffmpeg, LAME, libvpx, the AMR codecs,
-   cwebp, ExifTool and Monkey's Audio from their official sources, checks each against a
-   pinned SHA-256 and builds them (about 5 minutes, once; the output goes in `Vendor/`),
-2. runs `scripts/bundle.sh`, which builds `dist/Iris.app` with those helpers inside,
-3. with `--install`, copies it to `/Applications` (or `~/Applications`).
-
+`scripts/install.sh` checks your Mac, then runs `scripts/fetch-tools.sh` (about 5 minutes,
+once; output goes in `Vendor/`), runs `scripts/bundle.sh` to build `dist/Iris.app` with the
+helpers inside, and with `--install` copies it to `/Applications` (or `~/Applications`).
 Leave out `--install` to only build `dist/Iris.app`. A build made on your own Mac opens
 without the Gatekeeper step above.
 
@@ -46,12 +107,13 @@ scripts/lint.sh          # swift-format lint (scripts/lint.sh --fix to reformat)
 .build/debug/FileDropUtility --snapshot /tmp/iris-snaps   # render every screen to PNGs
 ```
 
-`scripts/test.sh` wraps `swift test`. Without Xcode it adds the Command Line Tools'
-swift-testing paths, which SwiftPM doesn't find on its own. The snapshot mode needs Screen
+The suite has 348 `@Test` cases in 35 files under `Tests/DropCoreTests`. `scripts/test.sh`
+wraps `swift test`; without Xcode it adds the Command Line Tools' swift-testing paths. The
+snapshot mode is debug-only, accepts `--only <name>` to render one screen, and needs Screen
 Recording permission for the app that runs it.
 
 ## Licence
 
 Iris is released under the [MIT licence](LICENSE). The bundled helpers keep their own
-licences (ffmpeg is built LGPL-only); they ship inside the app in
-`Iris.app/Contents/Resources/Licenses`.
+licences (ffmpeg is built LGPL-only); see [NOTICE.md](NOTICE.md). They ship inside the app
+in `Iris.app/Contents/Resources/Licenses`.
