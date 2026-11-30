@@ -6,6 +6,8 @@ A macOS menu-bar utility that converts, compresses, edits and shares files from 
 wheel. Drop files on its panel, or hold a modifier key while dragging, and the wheel opens
 under the pointer.
 
+**[Try the demo](https://roy-elia.github.io/?demo=iris)** · Simulated, runs in the browser; the app itself needs macOS. More projects: [roy-elia.github.io](https://roy-elia.github.io)
+
 <p>
   <img src="docs/screenshots/wheel.png" alt="The Convert wheel" width="240">
   <img src="docs/screenshots/panel.png" alt="The files panel" width="240">
