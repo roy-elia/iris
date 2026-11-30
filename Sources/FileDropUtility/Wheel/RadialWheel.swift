@@ -409,7 +409,7 @@ struct RadialWheel: View {
   }
 
   /// Petal labels are SF Pro at its standard width. Wheels with room (10 petals or fewer) set
-  /// them in bold capitals, like Tangerine's; busy wheels use semibold title case, which is
+  /// them in bold, slightly tracked capitals; busy wheels use semibold title case, which is
   /// narrower, so every label still fits its petal.
   private var usesCaps: Bool { items.count <= 10 }
   private var labelWeight: NSFont.Weight { usesCaps ? .bold : .semibold }
