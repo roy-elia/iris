@@ -29,5 +29,13 @@ jobs:
           swift --version
       - name: Build
         run: swift build
-      - name: Test
-        run: scripts/test.sh
+      - name: Test (per suite, hang-guarded)
+        run: |
+          swift build --build-tests
+          swift test list --disable-xctest 2>/dev/null | sed -E 's#^[^.]+\.([^/]+)/.*#\1#' | sort -u > suites.txt
+          wc -l suites.txt
+          fail=0
+          while read -r s; do
+            if perl -e 'alarm 90; exec @ARGV' swift test --skip-build --disable-xctest --filter "DropCoreTests\.$s/" > out.txt 2>&1; then echo "ok   $s"; else echo "FAIL/HANG($?) $s"; tail -5 out.txt; fail=1; fi
+          done < suites.txt
+          exit $fail
