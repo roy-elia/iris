@@ -28,6 +28,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>LSUIElement</key><true/>
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSAppleEventsUsageDescription</key><string>Iris asks Pages, Numbers, Keynote or PowerPoint to open a file you chose and export a converted copy, such as a PDF or Excel file.</string>
   <key>NSSpeechRecognitionUsageDescription</key><string>Transcribe turns speech in your audio and video into subtitles, on this Mac.</string>
 </dict>
 </plist>
