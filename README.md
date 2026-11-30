@@ -1,3 +1,5 @@
+![CI](https://github.com/roy-elia/iris/actions/workflows/ci.yml/badge.svg)
+
 # Iris
 
 A macOS menu-bar utility that converts, compresses, edits and shares files from a radial
