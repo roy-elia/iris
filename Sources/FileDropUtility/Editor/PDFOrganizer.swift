@@ -154,7 +154,7 @@ struct PDFOrganizerView: View {
       Text(summary).font(.callout.monospacedDigit()).foregroundStyle(Color.secondary)
       Spacer()
       Button("Reset") { model.reset() }.buttonStyle(.glass).tint(nil)
-      Button("Save Organized PDF") { model.save() }
+      Button("Save Reordered PDF") { model.save() }
         .primaryActionStyle()
         .disabled(!model.canSave)
         .keyboardShortcut("s")

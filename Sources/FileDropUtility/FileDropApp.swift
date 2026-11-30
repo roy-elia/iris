@@ -52,7 +52,7 @@ struct StatusMenu: View {
     }
     if floats.stacks.count > 0 {
       Divider()
-      Button(floats.stacks.count == 1 ? "Close Float" : "Close All Floats") { floats.closeAll() }
+      Button(floats.stacks.count == 1 ? "Close Shelf" : "Close All Shelves") { floats.closeAll() }
     }
     Divider()
     Button("Open Iris") { WindowManager.shared.openMain() }

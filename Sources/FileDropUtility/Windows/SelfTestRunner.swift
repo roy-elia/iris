@@ -338,21 +338,21 @@
         // The extra file may already be one of `urls` (the md group); it's then not added twice.
         let expected = Set((urls + [fixtures.extra]).map(\.standardizedFileURL)).count
         guard FloatManager.shared.stacks.count == 1, let made, made.urls.count == expected else {
-          return ("FAIL", "second Float didn't stack onto the first")
+          return ("FAIL", "second Shelf didn't stack onto the first")
         }
         let visible = NSApp.windows.contains { $0 is NSPanel && $0.isVisible }
         FloatManager.shared.close(made.id)
         return visible
-          ? ("PASS", "Float with \(made.urls.count) file(s) shown, then closed")
-          : ("FAIL", "Float panel not visible")
+          ? ("PASS", "Shelf with \(made.urls.count) file(s) shown, then closed")
+          : ("FAIL", "Shelf panel not visible")
       case .addToFloat:
         FloatManager.shared.create(with: [fixtures.extra])
         AppModel.shared.perform(command, urls: urls, origin: .overlay)
-        guard let stack = FloatManager.shared.stacks.last else { return ("FAIL", "no Float") }
+        guard let stack = FloatManager.shared.stacks.last else { return ("FAIL", "no Shelf") }
         let ok = stack.urls.count == urls.count + 1
         FloatManager.shared.close(stack.id)
         return ok
-          ? ("PASS", "added \(urls.count) to an open Float") : ("FAIL", "Float has \(stack.urls.count)")
+          ? ("PASS", "added \(urls.count) to an open Shelf") : ("FAIL", "Shelf has \(stack.urls.count)")
       case .airDrop:
         return NSSharingService(named: .sendViaAirDrop) != nil
           ? ("skip", "AirDrop service available; sending needs a person") : ("FAIL", "no AirDrop service")

@@ -205,7 +205,7 @@ public struct Processor: Sendable {
       if let problem = AIOps.languageModelProblem { return problem }
     case .joinVideos:
       if !allVideos { return videosOnly(operation) }
-      if files.count < 2 { return "Select at least two videos to join." }
+      if files.count < 2 { return "Joining needs two or more videos." }
     case .compressToSize(let bytes):
       if !allImages { return imagesOnly(operation) }
       if bytes < TargetSizeOps.minimumTarget { return "Enter a target size of at least 1 KB." }

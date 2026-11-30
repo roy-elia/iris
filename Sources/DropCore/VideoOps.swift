@@ -327,7 +327,7 @@ public enum VideoOps {
       throw DropError.wrongInput("Choose a positive time range within the file.")
     }
     if let crop = recipe.crop, crop.isEmpty {
-      throw DropError.wrongInput("Keep the crop inside the video frame.")
+      throw DropError.wrongInput("The crop box must sit within the video.")
     }
   }
 
@@ -371,7 +371,7 @@ public enum VideoOps {
         kbps = Int(Double(kbps) * Double(bytes) / Double(actual) * 0.92)
         if Double(kbps) < minimumVideoKbps { break }
       }
-      throw DropError.wrongInput("The target is too small for this duration. Choose a larger size.")
+      throw DropError.wrongInput("That size cannot hold a video this long. Pick a bigger one.")
     }
   }
 
@@ -386,7 +386,7 @@ public enum VideoOps {
     }
     let video = totalKbps - audio
     if video < minimumVideoKbps {
-      throw DropError.wrongInput("The target leaves too little space for video.")
+      throw DropError.wrongInput("No room is left for the picture at that size.")
     }
     return Int(video)
   }
@@ -435,7 +435,7 @@ public enum VideoOps {
   public static func join(_ sources: [URL], destination: URL, progress: (@Sendable (Double) -> Void)? = nil)
     async throws
   {
-    guard sources.count >= 2 else { throw DropError.wrongInput("Select at least two videos to join.") }
+    guard sources.count >= 2 else { throw DropError.wrongInput("Joining needs two or more videos.") }
     var infos: [MediaInfo] = []
     for url in sources {
       let info = try await probe(url)

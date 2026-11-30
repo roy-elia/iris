@@ -121,7 +121,7 @@ struct SettingsTab: View {
           .disabled(!model.settings.wheelTriggerEnabled)
           .accessibilityIdentifier("modifier-\(kind.rawValue)")
         }
-        Toggle("Sound and haptic feedback", isOn: $model.settings.soundAndHaptics)
+        Toggle("Sounds and trackpad taps", isOn: $model.settings.soundAndHaptics)
           .accessibilityIdentifier("soundAndHaptics")
         Picker("Wheel theme", selection: $model.settings.wheelTheme) {
           ForEach(WheelTheme.allCases, id: \.self) { Text($0.title).tag($0) }

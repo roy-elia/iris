@@ -404,7 +404,7 @@ struct BackgroundView: View {
   var body: some View {
     ToolPanel(
       title: "Background", urls: urls,
-      primaryTitle: mode == .remove ? "Remove Background" : "Save with Background",
+      primaryTitle: mode == .remove ? "Remove Background" : "Save with New Background",
       primaryDisabled: fill == nil
     ) {
       if let fill { runTool(.replaceBackground(fill), on: urls) }
@@ -562,7 +562,7 @@ struct SplitPDFView: View {
       .pickerStyle(.segmented)
       .labelsHidden()
       if mode == .ranges {
-        TextField("Pages, such as 1-3, 7, 9-", text: $ranges)
+        TextField("Page ranges, for example 2-4, 8, 11-", text: $ranges)
           .textFieldStyle(.roundedBorder)
         Text(problem ?? "Each range becomes its own PDF. A range ending in \"-\" runs to the last page.")
           .font(.callout)
@@ -678,7 +678,7 @@ struct CollageView: View {
       HStack {
         Picker("Images", selection: $recipe.fill) {
           Text("Fill cells").tag(CollageFill.fill)
-          Text("Fit whole images").tag(CollageFill.fit)
+          Text("Scale images to fit").tag(CollageFill.fit)
         }
         .pickerStyle(.segmented)
         .labelsHidden()

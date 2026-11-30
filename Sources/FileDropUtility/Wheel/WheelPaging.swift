@@ -18,7 +18,7 @@ enum WheelPaging {
     "docx", "rtf", "txt", "markdown", "html", "epub",
     // Tools
     "compress", "trim", "split", "join", "speed", "crop", "subtitles", "metadata", "resize", "annotate",
-    "redact", "add bg", "adjust",
+    "redact", "backdrop", "adjust",
   ]
   private static let rank: [String: Int] = Dictionary(
     uniqueKeysWithValues: priority.enumerated().map { ($1, $0) })

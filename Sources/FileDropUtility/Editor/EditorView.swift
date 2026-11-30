@@ -119,7 +119,7 @@ struct EditorView: View {
         }
         .pickerStyle(.segmented)
         if model.recipe.redactStyle != .blackout {
-          Text("Blur and pixelate soften details. Use Solid for sensitive information.")
+          Text("Blur and pixelate only soften what is underneath. Choose Solid to hide private details for good.")
             .font(.caption).foregroundStyle(Color.orange)
         }
         if !model.recipe.redactions.isEmpty {

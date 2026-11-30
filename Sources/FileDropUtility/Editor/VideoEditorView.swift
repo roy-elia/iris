@@ -228,7 +228,7 @@ struct VideoEditorView: View {
         }
         .pickerStyle(.segmented)
         if model.redactStyle != .blackout {
-          Text("Blur softens details. Use Solid for sensitive information.")
+          Text("Blur only softens what is underneath. Choose Solid to hide private details for good.")
             .font(.caption).foregroundStyle(Color.orange)
         }
         if let i = model.selectedRedaction, model.redactions.indices.contains(i) {

@@ -401,7 +401,7 @@ extension WheelKind {
           id: "crop", title: "Crop", systemImage: EditorTool.crop.systemImage, command: .edit(.crop),
           disabledReason: imagesOnly),
         WheelItem(
-          id: "background", title: "Add BG", systemImage: "person.crop.rectangle", command: .background,
+          id: "background", title: "Backdrop", systemImage: "person.crop.rectangle", command: .background,
           disabledReason: imagesOnly),
         WheelItem(
           id: "frame", title: "Frame", systemImage: "photo.artframe", command: .frame,
@@ -431,7 +431,7 @@ extension WheelKind {
         WheelItem(
           id: "airdrop", title: "AirDrop", systemImage: "dot.radiowaves.left.and.right", command: .airDrop),
         WheelItem(id: "share", title: "Share", systemImage: "square.and.arrow.up", command: .share),
-        WheelItem(id: "float", title: "Float", systemImage: "paperclip", command: .float),
+        WheelItem(id: "float", title: "Shelf", systemImage: "paperclip", command: .float),
         WheelItem(id: "copy", title: "Copy", systemImage: "doc.on.doc", command: .copy),
         WheelItem(id: "move", title: "Move", systemImage: "folder", command: .move),
         WheelItem(id: "copypath", title: "Copy Path", systemImage: "doc.text", command: .copyPath),

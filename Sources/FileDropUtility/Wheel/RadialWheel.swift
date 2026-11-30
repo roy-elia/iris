@@ -442,7 +442,7 @@ struct RadialWheel: View {
         }
       }
     }
-    .scaleEffect(opened ? 1 : 0.3)
+    .scaleEffect(opened ? 1 : 0.4)
     .opacity(opened ? 1 : 0)
     .contentShape(Circle())
     .modifier(
@@ -511,7 +511,7 @@ struct RadialWheel: View {
     let widen = Angle(degrees: isHot ? 2 : 0)
     let geometry = petalGeometry(diameter: d, scale: s)
     let inner = geometry.inner
-    let outer = geometry.outer + (isHot ? 12 * s : 0)
+    let outer = geometry.outer + (isHot ? 10 * s : 0)
     let shape = PetalShape(
       startAngle: start - widen, endAngle: start + .degrees(step) + widen, innerRadius: inner,
       outerRadius: outer, gap: geometry.gap, cornerRadius: 15 * s)
@@ -570,7 +570,7 @@ struct RadialWheel: View {
     .offset(lean)
     .zIndex(isHot ? 1 : 0)
     .animation(
-      reduceMotion ? .easeInOut(duration: 0.15) : .spring(response: 0.3, dampingFraction: 0.6), value: isHot
+      reduceMotion ? .easeInOut(duration: 0.15) : .spring(response: 0.34, dampingFraction: 0.62), value: isHot
     )
     .animation(.interactiveSpring(response: 0.22, dampingFraction: 0.82), value: lean)
     .accessibilityElement(children: .ignore)
@@ -587,8 +587,8 @@ struct RadialWheel: View {
   /// The lit petal leans a few points toward the pointer, like it's being pulled.
   private func leanOffset(toward pointer: CGPoint?, from anchor: CGSize, limit: CGFloat) -> CGSize {
     guard let pointer, !reduceMotion else { return .zero }
-    let dx = (pointer.x - anchor.width) * 0.14
-    let dy = (pointer.y - anchor.height) * 0.14
+    let dx = (pointer.x - anchor.width) * 0.12
+    let dy = (pointer.y - anchor.height) * 0.12
     let length = hypot(dx, dy)
     guard length > limit else { return CGSize(width: dx, height: dy) }
     return CGSize(width: dx / length * limit, height: dy / length * limit)
@@ -661,8 +661,8 @@ struct RadialWheel: View {
       labelsShown = false
     }
     DispatchQueue.main.async {
-      withAnimation(.spring(response: 0.3, dampingFraction: 0.66)) { opened = true }
-      withAnimation(.easeOut(duration: 0.14).delay(0.09)) { labelsShown = true }
+      withAnimation(.spring(response: 0.36, dampingFraction: 0.7)) { opened = true }
+      withAnimation(.easeOut(duration: 0.14).delay(0.11)) { labelsShown = true }
     }
   }
 }
