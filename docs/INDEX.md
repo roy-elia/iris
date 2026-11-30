@@ -1,7 +1,7 @@
 ---
 owner: roy-elia
 status: active
-last_updated: 2026-11-29
+last_updated: 2026-11-30
 source_of_truth: local
 tags: [index]
 ---
@@ -15,8 +15,7 @@ Purpose: shared, durable context for iris. Read this before placing or finding a
 | `NOTICE.md` (repo root) | Licence note for the bundled command-line helpers | Releasing or checking licences | roy-elia |
 | `LICENSE` (repo root) | MIT licence text | Checking terms | roy-elia |
 | `docs/screenshots/` | PNGs rendered by `--snapshot` (wheel, panel, editor) for the README | Updating the README | roy-elia |
-
-No other docs exist yet.
+| `docs/architecture.md` | Components, data flow, state and invariants | Changing structure or tracing how parts connect | roy-elia |
 
 ## Where does X go
 | I am producing | Put it in | Owning skill | Tracked |
