@@ -449,7 +449,7 @@ enum DocFixtures {
     #expect(try String(contentsOf: out, encoding: .utf8) == "WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nHi\n")
     let bad = try DocFixtures.text(dir.file("bad.srt"), "nothing here")
     let failed = await Processor(settings: AppSettings()).run(.convertSubtitles(.vtt), on: try load(bad))
-    #expect(failed.failures.first?.message == "No valid subtitle cues were found in bad.srt.")
+    #expect(failed.failures.first?.message == "Nothing usable to read as subtitles in bad.srt.")
   }
 
   @Test func extractsArchives() async throws {

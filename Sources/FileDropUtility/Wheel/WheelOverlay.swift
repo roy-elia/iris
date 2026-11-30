@@ -16,7 +16,7 @@ import SwiftUI
 final class DragWatcher {
   static let shared = DragWatcher()
 
-  private let idleInterval: TimeInterval = 0.08
+  private let idleInterval: TimeInterval = 0.1
   private let activeInterval: TimeInterval = 1.0 / 60
   private var timer: Timer?
   private var isPollingActively = false
@@ -105,7 +105,7 @@ final class DragWatcher {
       // performDragOperation runs on release; give it a moment before the panel goes.
       let work = DispatchWorkItem { [overlay] in MainActor.assumeIsolated { overlay.hide() } }
       hideWork = work
-      DispatchQueue.main.asyncAfter(deadline: .now() + 0.25, execute: work)
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: work)
     }
     setPolling(active: buttonDown || overlay.isVisible)
   }
@@ -167,7 +167,7 @@ final class WheelOverlayController {
     dropState.hotID = nil
     dropState.isDragInside = false
     NSAnimationContext.runAnimationGroup { context in
-      context.duration = 0.14
+      context.duration = 0.16
       panel.animator().alphaValue = 0
     } completionHandler: { [weak self] in
       MainActor.assumeIsolated {

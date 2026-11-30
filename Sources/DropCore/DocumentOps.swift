@@ -796,7 +796,7 @@ public enum SubtitleOps {
   public static func convert(_ source: URL, to format: SubtitleFormat, destination: URL) throws {
     let cues = try read(source)
     guard !cues.isEmpty else {
-      throw DropError.wrongInput("No valid subtitle cues were found in \(source.lastPathComponent).")
+      throw DropError.wrongInput("Nothing usable to read as subtitles in \(source.lastPathComponent).")
     }
     try write(cues, as: format).write(to: destination, atomically: true, encoding: .utf8)
   }

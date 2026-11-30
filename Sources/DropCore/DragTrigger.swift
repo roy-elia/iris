@@ -64,7 +64,7 @@ public struct DragTrigger<Kind: Equatable>: Sendable where Kind: Sendable {
   private var changeCountAtMouseDown: Int?
   private var lastTriggerTime: TimeInterval = 0
 
-  public init(graceInterval: TimeInterval = 0.18) {
+  public init(graceInterval: TimeInterval = 0.2) {
     self.graceInterval = graceInterval
   }
 

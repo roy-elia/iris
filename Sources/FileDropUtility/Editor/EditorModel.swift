@@ -43,7 +43,7 @@ enum AnnotateKind: String, CaseIterable, Identifiable {
     case .rectangle, .ellipse: "Drag to draw the shape."
     case .highlight: "Drag over the image to highlight."
     case .text: "Type your text, then click where it goes."
-    case .callout: "Click to add numbered callouts."
+    case .callout: "Click to drop numbered markers."
     case .magnifier: "Drag from the detail to where the bubble goes."
     case .sticker: "Choose an image, then drag where to place it."
     }
@@ -220,7 +220,7 @@ final class EditorModel: ObservableObject {
   func chooseSticker() {
     let panel = NSOpenPanel()
     panel.allowedContentTypes = [.image]
-    panel.message = "Choose an image to place on the canvas."
+    panel.message = "Pick an image to add as a sticker."
     NSApp.activate()
     if panel.runModal() == .OK, let url = panel.url { stickerPath = url.path }
   }

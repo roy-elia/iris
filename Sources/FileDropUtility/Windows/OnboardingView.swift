@@ -163,7 +163,7 @@ struct OnboardingView: View {
       "SRT and VTT convert both ways; zip files unpack into a folder."
     ),
     (
-      "paperclip", "Floats",
+      "paperclip", "Shelves",
       "Park files in a glass tab at the screen edge, then drag them out wherever you need them."
     ),
   ]
@@ -189,7 +189,7 @@ struct OnboardingView: View {
         backButton
         Text("Folder access").font(.largeTitle.weight(.bold))
         Text(
-          "Results are saved next to the originals. macOS asks once per protected folder (Desktop, Documents, Downloads). Checking now gets those prompts out of the way."
+          "New files land beside the ones you dropped. macOS asks once per protected folder (Desktop, Documents, Downloads). Checking now gets those prompts out of the way."
         )
         .font(.callout)
         .foregroundStyle(Color.secondary)
@@ -303,7 +303,7 @@ struct OnboardingView: View {
     case .tools:
       "Compress, edit and fix: crop, annotate, redact, trim, split, bleep, normalize, organize PDF pages and more."
     case .actions:
-      "AirDrop, keep files in a Float at the screen edge, copy, move, copy paths or open a terminal in the folder."
+      "AirDrop, keep files on a Shelf at the screen edge, copy, move, copy paths or open a terminal in the folder."
     }
   }
 

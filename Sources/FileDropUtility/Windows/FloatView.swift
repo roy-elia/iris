@@ -104,7 +104,7 @@ final class FloatManager: ObservableObject {
       collapseTasks[id] = Task { [weak self] in
         try? await Task.sleep(for: .milliseconds(450))
         // Dragging a file out or taking a screenshot moves the pointer away without
-        // meaning "done", so wait it out and keep the Float open afterwards.
+        // meaning "done", so wait it out and keep the Shelf open afterwards.
         var interrupted = false
         while !Task.isCancelled, Self.isPointerBusy {
           interrupted = true
@@ -296,12 +296,12 @@ final class FloatManager: ObservableObject {
         NSPasteboard.general.setString(url.path, forType: .string)
       }
       menu.addItem(.separator())
-      item("Remove from Float") { [weak self] in self?.remove(url, from: id) }
+      item("Remove from Shelf") { [weak self] in self?.remove(url, from: id) }
     } else if let stack = stack(id) {
       item("Show All in Finder") { NSWorkspace.shared.activateFileViewerSelecting(stack.urls) }
       menu.addItem(.separator())
     }
-    item("Close Float") { [weak self] in self?.close(id) }
+    item("Close Shelf") { [weak self] in self?.close(id) }
     return menu
   }
 }
@@ -371,8 +371,8 @@ struct FloatTabView: View {
     .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     .glassEffectID("float", in: glassNamespace)
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("Float with \(stack.urls.count) file\(stack.urls.count == 1 ? "" : "s")")
-    .accessibilityHint("Hover to open. Drag to carry all files.")
+    .accessibilityLabel("Shelf with \(stack.urls.count) file\(stack.urls.count == 1 ? "" : "s")")
+    .accessibilityHint("Hover to open. Drag to take every file with you.")
   }
 
   private func expandedView(_ stack: FloatStack) -> some View {
@@ -388,23 +388,23 @@ struct FloatTabView: View {
               .onChanged { _ in manager.dragChanged(id) }
               .onEnded { _ in manager.dragEnded(id) }
           )
-          .help("Drag to move the Float")
-          .accessibilityLabel("Move Float")
+          .help("Drag to move the Shelf")
+          .accessibilityLabel("Move Shelf")
         Image(systemName: "paperclip").foregroundStyle(DesignTokens.Palette.brandInk)
         Text("\(stack.urls.count) file\(stack.urls.count == 1 ? "" : "s")")
           .font(.callout.weight(.semibold))
           .frame(maxWidth: .infinity, alignment: .leading)
           .contentShape(Rectangle())
           .background(FileDragSource(urls: stack.urls, menu: { manager.menu(for: nil, in: id) }))
-          .help("Drag to carry all files")
+          .help("Drag to take every file with you")
         Button {
           manager.close(id)
         } label: {
           Image(systemName: "xmark").font(.caption.weight(.bold))
         }
         .buttonStyle(.borderless)
-        .help("Close Float (files stay where they are)")
-        .accessibilityLabel("Close Float")
+        .help("Close Shelf (files stay where they are)")
+        .accessibilityLabel("Close Shelf")
       }
       ScrollView {
         VStack(spacing: 4) {
@@ -436,9 +436,9 @@ struct FloatTabView: View {
     .background(.quinary, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(url.lastPathComponent)
-    .accessibilityHint("Double-click to open. Drag to carry this file.")
+    .accessibilityHint("Open with a double-click. Drag to take just this file.")
     .accessibilityAction(named: "Open") { NSWorkspace.shared.open(url) }
-    .accessibilityAction(named: "Remove from Float") { manager.remove(url, from: id) }
+    .accessibilityAction(named: "Remove from Shelf") { manager.remove(url, from: id) }
   }
 
   private func thumb(_ url: URL?, size: CGFloat) -> some View {

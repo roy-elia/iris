@@ -13,7 +13,7 @@ enum WheelFeedback {
       (NSSound(named: "Highlight")?.copy() as? NSSound) ?? NSSound(data: HighlightSound.wavData())
     }, volume: 0.8, voices: 4)
   private static let dropSounds = SoundPool(
-    make: { NSSound(named: "Pop")?.copy() as? NSSound }, volume: 0.7, voices: 2)
+    make: { NSSound(named: "Pop")?.copy() as? NSSound }, volume: 0.6, voices: 2)
 
   private static var enabled: Bool { AppModel.shared.settings.soundAndHaptics }
 
