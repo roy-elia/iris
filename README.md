@@ -8,13 +8,15 @@ under the pointer.
 
 **[Try the demo](https://roy-elia.github.io/?demo=iris)** · Simulated, runs in the browser; the app itself needs macOS. More projects: [roy-elia.github.io](https://roy-elia.github.io)
 
+<a href="https://roy-elia.github.io/?demo=iris"><img src="docs/screenshots/demo.gif" alt="Iris demo: a picture is dragged out of a Finder window and the wheel opens under the pointer" width="640"></a>
+
 <p>
   <img src="docs/screenshots/wheel.png" alt="The Convert wheel" width="240">
   <img src="docs/screenshots/panel.png" alt="The files panel" width="240">
 </p>
 <img src="docs/screenshots/editor.png" alt="The image editor with the Annotate tool open" width="520">
 
-These screenshots come from the app's own `--snapshot` mode (see Develop).
+The animation is the recording from the portfolio demo; click it to try the demo. The still screenshots come from the app's own `--snapshot` mode (see Develop).
 
 ## Features
 
