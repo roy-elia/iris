@@ -8,6 +8,16 @@ under the pointer.
 
 **[Try the demo](https://roy-elia.github.io/?demo=iris)** · Simulated, runs in the browser; the app itself needs macOS. More projects: [roy-elia.github.io](https://roy-elia.github.io)
 
+## At a glance
+
+| | |
+|---|---|
+| **What it is** | A Mac menu-bar app: drag files and a wheel opens under the pointer to convert, compress, edit or share images, video, audio and PDFs |
+| **Why it is interesting** | One gesture covers dozens of file formats. Transcription, summaries, alt text and file-name suggestions run on the Mac through Apple's frameworks, so nothing is uploaded |
+| **Built with** | Swift 6, AppKit and SwiftUI, AVFoundation, ImageIO, PDFKit, Apple's FoundationModels; bundled ffmpeg and ExifTool |
+| **Quality** | 348 automated tests, run in CI on every pull request and on `main` (two that need apps the CI machine lacks are skipped there) |
+| **See it** | [Live demo](https://roy-elia.github.io/?demo=iris) (in the browser, no Mac needed) · [Download the app](#download) · [Build from source](#build-from-source) |
+
 <a href="https://roy-elia.github.io/?demo=iris"><img src="docs/screenshots/demo.gif" alt="Iris demo: a picture is dragged out of a Finder window and the wheel opens under the pointer" width="640"></a>
 
 <p>
