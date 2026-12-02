@@ -14,7 +14,7 @@ Purpose: shared, durable context for iris. Read this before placing or finding a
 | `README.md` (repo root) | Features, formats, architecture, download, build, develop, licence | Building or releasing | roy-elia |
 | `NOTICE.md` (repo root) | Licence note for the bundled command-line helpers | Releasing or checking licences | roy-elia |
 | `LICENSE` (repo root) | MIT licence text | Checking terms | roy-elia |
-| `docs/screenshots/` | PNGs rendered by `--snapshot` (wheel, panel, editor) for the README | Updating the README | roy-elia |
+| `docs/screenshots/` | PNGs rendered by `--snapshot` (wheel, panel, editor) and `demo.gif` from the portfolio demo, for the README | Updating the README | roy-elia |
 | `docs/architecture.md` | Components, data flow, state and invariants | Changing structure or tracing how parts connect | roy-elia |
 
 ## Where does X go
