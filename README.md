@@ -6,7 +6,7 @@ A macOS menu-bar utility that converts, compresses, edits and shares files from 
 wheel. Drop files on its panel, or hold a modifier key while dragging, and the wheel opens
 under the pointer.
 
-**[▶ Try the live demo](https://roy-elia.github.io/?demo=iris)** (a simulation that runs in the browser, no Mac needed; the app itself needs macOS) · More projects: [roy-elia.github.io](https://roy-elia.github.io)
+**[▶ Try the live demo](https://roy-elia.github.io/?demo=iris)** (a simulation that runs in the browser, no Mac needed; the app itself needs macOS) · [Demo walkthrough](#live-demo) · More projects: [roy-elia.github.io](https://roy-elia.github.io)
 
 ## At a glance
 
@@ -27,6 +27,15 @@ under the pointer.
 <img src="docs/screenshots/editor.png" alt="The image editor with the Annotate tool open" width="520">
 
 The animation is the recording from the portfolio demo; click it to try the demo. The still screenshots come from the app's own `--snapshot` mode (see Develop).
+
+## Live demo
+
+**[Open the demo](https://roy-elia.github.io/?demo=iris)**. It runs in the browser, so you don't need a Mac. It is a recreation of Iris built from the app's own wheel layout, formats and colours; nothing is uploaded or converted.
+
+1. **Open the wheel.** Click a file in the Finder window, or drag it and hold ⇧, ⌘ or ⌃. The Convert wheel opens under the pointer.
+2. **Pick a format.** Choose WEBP. A WebP copy appears next to the original, with a "saved 1 file" notice at the top.
+3. **Try the other wheels.** Pick **Tools ⌘** or **Actions ⌃** above the laptop, then click a file again. In the real app you switch wheels by changing the key mid-drag. **Reset** puts the files back.
+4. **Watch the real app.** Click **Watch the real app** for a screen recording of Iris on a Mac, in chapters: convert to WebP, switch wheels, strip a photo's metadata, and zip a folder.
 
 ## Features
 
