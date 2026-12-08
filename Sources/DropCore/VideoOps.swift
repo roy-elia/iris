@@ -71,6 +71,11 @@ public enum VideoOps {
   private static let encoderLock = NSLock()
   nonisolated(unsafe) private static var encoderNames: Set<String>?
 
+  /// Drops the cached list, so a test can ask again.
+  static func forgetEncoders() {
+    encoderLock.withLock { encoderNames = nil }
+  }
+
   /// Whether the bundled ffmpeg has an encoder (checked once, then cached).
   public static func hasEncoder(_ name: String) -> Bool {
     encoderLock.withLock {
@@ -84,8 +89,9 @@ public enum VideoOps {
           p.standardOutput = pipe
           p.standardError = FileHandle.nullDevice
           if (try? p.run()) != nil {
+            // Reading to the end waits for ffmpeg without running the run loop.
+            // `waitUntilExit` runs it, and a drag then asked again while the lock was held.
             let text = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
-            p.waitUntilExit()
             encoderNames = Set(
               text.split(separator: "\n").compactMap { line in
                 let cols = line.split(separator: " ", omittingEmptySubsequences: true)

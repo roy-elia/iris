@@ -1,4 +1,5 @@
 import AppKit
+import DropCore
 import SwiftUI
 
 @main
@@ -80,6 +81,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     MainActor.assumeIsolated {
       // Menu-bar only: no Dock icon, even when run outside the .app bundle.
       NSApp.setActivationPolicy(.accessory)
+      // Ask ffmpeg what it can write now, so the first drag doesn't wait for it.
+      Task.detached(priority: .utility) { _ = VideoOps.hasEncoder("h264_videotoolbox") }
       #if DEBUG
         if SnapshotRunner.runIfRequested() { return }
         if SelfTestRunner.runIfRequested() { return }
